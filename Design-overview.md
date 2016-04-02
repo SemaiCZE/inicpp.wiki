@@ -55,3 +55,23 @@ Following text specify more details about our decisions about API proposal.
 | string | std::string | string_t | option_type::string_e |
 
 - **lists**
+
+  All items in list must be of the same type. One-element option can be treated as a list with one item. There are methods to add or remove item from that list. List is allways `std::vector` with all it's advantages and disadvantages (like complexity of removing item from the middle).
+
+  When both `,` and `:` symbols are present in input configuration, `,` has higher priority and will be used as a delimitier.
+
+- **value validation**
+
+  When creating an option schema, functor for validation values can be specified. It's a type (class with overloaded `operator()`, function, lambda, ...) taking one argument (the value to be validated) and returning boolean value if it's valid or not. This will provide great extensibility and configurability. Same basic functors like integer range will be provided.
+
+- **exceptions**
+
+  In modern programming is good practise to use exceptions instead of error return values. Code with exceptions can be cleaner and thrown exception cannot be ignored, so all error states must be explicitely solved. We will use own set of exceptions, which will be derived from standard base class `std::exception`.
+
+- **documentation**
+
+  This project is located on GitHub, so documentation will keep standards of that platform. Short overview with build instructions and examples is in README.md file at root directory of source code. User documantation will be stored as a wiki within the project repository. Generated documentation will be using Doxygen, which is standard for C++ language. Html format will be located [here](http://semaicze.github.io/inicpp/).
+
+- **building**
+
+  Inicpp is build using `cmake`. Nowadays it's very popular and multiplatform build tool. Cmake can generate project for nativ tools like GNU Makefile on Linux of Visual Studio solution for example. Using this tool greatly improves reusability and interoperability with other projects. Detailed instructions can be found in README.
