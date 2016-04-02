@@ -6,7 +6,7 @@ For basic inspiration we were looking for libraries which can parse configuratio
 
 - **YAML-CPP** ([link](https://github.com/jbeder/yaml-cpp))
 
-  This is probably the most friendly to use C++ configuration parser we've seen packed with all needed advanced features. We use it a lot and had no major issue with it so far. It's written in moder C++ with good integration with STL. Also, reasonably good documentation and support on StackOverflow make this library very popular. This project is our best inspiration.
+  This is probably the most friendly to use C++ configuration parser we've seen packed with all needed advanced features. We use it a lot and had no major issue with it so far. It's written in modern C++ with good integration with STL. Also, reasonably good documentation and support on StackOverflow make this library very popular. This project is our best inspiration.
 
 - **jsoncpp** ([link](https://github.com/open-source-parsers/jsoncpp))
 
@@ -27,11 +27,11 @@ Following text specify more details about our decisions about API proposal.
 
 - **classes**
 
-  Splitting this problem into classes is quite straightforward. Main class wiht loaded configuration is `config`, which holds collection of `section` classes, each containing collection of `option` classes. `parser` has only static methods to read and write configuration. Schema for validation has similar separation. For sure there will be other classes, but not as a part of public API.
+  Splitting this problem into classes is quite straightforward. Main class with loaded configuration is `config`, which holds collection of `section` classes, each containing collection of `option` classes. `parser` has only static methods to read and write configuration. Schema for validation has similar separation. For sure there will be other classes, but not as a part of public API.
 
 - **load/store formats**
 
-  In addition to assignment, _inicpp_ can read configuration from file, input stream and string. Write can be performed to output stream of file. Schema (default configuration) cen be written to a file or output stream the same way as normal configuration.
+  In addition to assignment, _inicpp_ can read configuration from file, input stream and string. Write can be performed to output stream of file. Schema (default configuration) can be written to a file or output stream the same way as normal configuration.
 
 - **links**
 
@@ -74,4 +74,4 @@ Following text specify more details about our decisions about API proposal.
 
 - **building**
 
-  Inicpp is build using `cmake`. Nowadays it's very popular and multiplatform build tool. Cmake can generate project for nativ tools like GNU Makefile on Linux of Visual Studio solution for example. Using this tool greatly improves reusability and interoperability with other projects. Detailed instructions can be found in README.
+  Inicpp is built using `cmake`. Nowadays it's very popular and multiplatform build tool. Cmake can generate project for native tools like GNU Makefile on Linux of Visual Studio solution for example. Using this tool greatly improves reusability and interoperability with other projects. Detailed instructions can be found in README.
