@@ -47,12 +47,14 @@ Following text specify more details about our decisions about API proposal.
 
   | INI type | C++ native type | inicpp typedef | inicpp option_type |
 | ---: | ---: | ---: | ---: |
-| boolean | bool | boolean_t | option_type::boolean_e |
-| signed | int64_t | signed_t | option_type::signed_e |
-| unsigned | uint64_t | unsigned_t | option_type::unsigned_e |
-| float | double | float_t | option_type::float_e |
-| enum | std::vector\<std::string\> | enum_t | option_type::enum_e |
-| string | std::string | string_t | option_type::string_e |
+| boolean | bool | boolean_ini_t | option_type::boolean_e |
+| signed | int64_t | signed_ini_t | option_type::signed_e |
+| unsigned | uint64_t | unsigned_ini_t | option_type::unsigned_e |
+| float | double | float_ini_t | option_type::float_e |
+| enum | internal_enum_type | enum_ini_t | option_type::enum_e |
+| string | std::string | string_ini_t | option_type::string_e |
+
+  Enum values are represented by custom type. Basicaly, `enum_ini_t` type should be `std::string`, but it can't be used because of already existing `string_ini_t` type. `Enum_ini_t` has constructor from `std::string` and also conversion operator to the same type, so it could be easily used. Also, overloaded equality operator is provided.
 
 - **lists**
 
