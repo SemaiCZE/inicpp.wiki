@@ -33,3 +33,7 @@ section_schema sect_schema({ "section_name", item_requirement::mandatory, "comme
 option_schema_params<string_ini_t> opt { {"opt", item_requirement::mandatory,
     option_item::single, "default value", "opt comment"}, nullptr};
   ```
+
+- **move semantics**
+
+  One of the greatest features of C++11 standard is move semantics. We try to use it when possible to allow compiler gain some more speedup to the library.
