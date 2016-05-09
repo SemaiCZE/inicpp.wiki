@@ -36,7 +36,7 @@
         - **unsigned** is 64-bit integer value
         - **signed** and **unsigned** specifies decimal numbers by default. Hexadecimal numbex must be prefixed with `0x`, octal with `0` and binary with `0b`
         - **float** is 64-bit floating point type (IEEE 754 standard)
-        - **enum** type is list of former defined set of strings
+        - **enum** type is one of former defined set of strings
         - **string** can contain arbitrary characters except `,`, `:` and `;`, which must be prefixed with `\`
 
 ### Example of valid .ini file
