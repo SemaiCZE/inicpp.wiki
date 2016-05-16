@@ -27,11 +27,21 @@ Following text specify more details about our decisions about API proposal.
 
 - **classes**
 
-  Splitting this problem into classes is quite straightforward. Main class with loaded configuration is `config`, which holds collection of `section` classes, each containing collection of `option` classes. `parser` has only static methods to read and write configuration. Schema for validation has similar separation. For sure there will be other classes, but not as a part of public API.
+  Splitting this problem into classes is quite straightforward. Main class with loaded configuration is `config`, which holds collection of `section` classes, each containing collection of `option` classes. `parser` has only static methods to read and write configuration. Schema for validation has similar separation. There are some other classes, but not a part of public API.
 
 - **load/store formats**
 
-  In addition to assignment, _inicpp_ can read configuration from file, input stream and string. Write can be performed to output stream of file. Schema (default configuration) can be written to a file or output stream the same way as normal configuration.
+  In addition to assignment, _inicpp_ can read configuration from file, input stream and string. Write can be performed to output stream of file. Schema (default configuration) can be written to a file or output stream the same way as normal configuration. Great feature is possibility to save schema and loaded configuration together, which will store loaded values together with comments and default values from schema.
+
+  Format for storing values is following:
+  - boolean - `yes` for truth, `no` otherwise
+  - signed, unsigned - just the value in decimal base
+  - float - value in IEEE 754 standard
+  - enum - string representation of the value
+  - string - properly escaped string value
+  - list of values - comma (`,`) separated values following above mentioned guidance
+
+  We don't bother much about saving configuration in similar format as it was loaded. In our opinion, configuration is mostly written by hand and then only read by computers (which don't override it). On the other hand, if you generate the configuration by computer, it's probably large and no one will read or edit it by hand and for computers exact format doesn't matter. But if you combine printing configuration with corresponding schema, you'll get pretty neat, human readable config file.
 
 - **links**
 
@@ -54,7 +64,7 @@ Following text specify more details about our decisions about API proposal.
 | enum | internal_enum_type | enum_ini_t | option_type::enum_e |
 | string | std::string | string_ini_t | option_type::string_e |
 
-  Enum values are represented by custom type. Basicaly, `enum_ini_t` type should be `std::string`, but it can't be used because of already existing `string_ini_t` type. `Enum_ini_t` has constructor from `std::string` and also conversion operator to the same type, so it could be easily used. Also, overloaded equality operator is provided.
+  Enum values are represented by custom type. Basicaly, `enum_ini_t` type could be `std::string`, but it's not possible because of already existing `string_ini_t` type. `enum_ini_t` has constructor from `std::string` and also conversion operator to the same type, so it could be easily used. Also, overloaded equality operator is provided.
 
 - **lists**
 
@@ -62,9 +72,15 @@ Following text specify more details about our decisions about API proposal.
 
   When both `,` and `:` symbols are present in input configuration, `,` has higher priority and will be used as a delimitier.
 
-- **value validation**
+- **value range validation**
 
-  When creating an option schema, functor for validation values can be specified. It's a type (class with overloaded `operator()`, function, lambda, ...) taking one argument (the value to be validated) and returning boolean value if it's valid or not. This will provide great extensibility and configurability. Same basic functors like integer range will be provided.
+  When creating an option schema, functor for validation values can be specified. It's a type (class with overloaded `operator()`, function, lambda, ...) taking one argument (the value to be validated) and returning boolean value if it's valid or not. This will provide great extensibility and configurability.
+
+- **config validation**
+
+  Configuration can be validated directly in loading process or at any time after. When loading configuratino without schema, all values are stored as strings, but runtime conversion can be performed. After validation, all values are stored as their proper type with optional runtime conversion to string.
+
+  If validation fails, it's guaratied that configuration is in consistent state, option before the error are already validated and options after that are left as is. After fixing the problem, you can continue with validation (already validated options can be revalidated without issues).
 
 - **exceptions**
 
@@ -77,3 +93,9 @@ Following text specify more details about our decisions about API proposal.
 - **building**
 
   Inicpp is built using `cmake`. Nowadays it's very popular and multiplatform build tool. Cmake can generate project for native tools like GNU Makefile on Linux of Visual Studio solution for example. Using this tool greatly improves reusability and interoperability with other projects. Detailed instructions can be found in README.
+
+  The code is mainly tested with the newest stable GCC compiler (6.1.1) and current version of Microsoft Visual C++ Compiler (2015), but any other C++ compiler with C++14 support should be ok.
+
+- **unit testing**
+
+  For unit testing we have chosen [Google Test](https://github.com/google/googletest) framework, which is one of the best ones for C++ language. For simple usage, we provide a copy as a git submodule in our own repository.
