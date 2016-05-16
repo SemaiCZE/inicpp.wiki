@@ -38,7 +38,7 @@ For extra assurance you can also run our unit tests, but there shouldn't be any 
 
 ### Getting know the API
 
-For basic high-level knowledge of library's features, please read [[Design overview]] page. Then you should look at our examples, compile, run and understand them. After that, you will have pretty good overview of the API and you should be able to use the library in your own projects. Specific information then can be found in programmer's documentation [online](http://semaicze.github.io/inicpp/).
+For basic high-level knowledge of library's features, please read [[Design overview]] page. Then you should look at our [examples](https://github.com/SemaiCZE/inicpp/tree/master/examples), compile, run and understand them. After that, you will have pretty good overview of the API and you should be able to use the library in your own projects. Specific information then can be found in programmer's documentation [online](http://semaicze.github.io/inicpp/).
 
 ### Including into other projects
 
