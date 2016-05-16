@@ -49,7 +49,7 @@ _Inicpp_ library is easy to include into other projects. All code is in `inicpp`
 Building `inicpp` inside other `cmake` project is super easy. In your `CMakeLists.txt` file you need to add these files (assume this library sources are located in `vendor/inicpp/` directory and your project's name is _foo_):
 
 ```
-include_directories("vendor/inicpp/include")
+include_directories(vendor/inicpp/include)
 target_link_libraries(foo inicpp)
 add_subdirectory(vendor/inicpp)
 ```
