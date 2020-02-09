@@ -25,12 +25,15 @@ Inicpp project is using a lot of new C++ features, mostly from C++11 and C++14 s
 - **brace initializer list**
 
   Brace initializer list can be used to easily initialize some object, mostly `struct`. For example, we have `struct A {int a; int b; };`. Initialization of such object could be done as `A a = { 1, 5 };` of better `A a { 1, 5 };`. In inicpp context, section schema konstructor takes a structure with some data. In GCC (tested 5.3 and 6), following is allowed:
+
   ```{.cpp}
-section_schema sect_schema({ "section_name", item_requirement::mandatory, "comment" });
-```
+  section_schema sect_schema({ "section_name", item_requirement::mandatory, "comment" });
+  ```
+
   But for some reason, this can't be done in MSVC++ compiler yet. More fun is with option schema, where required data structure is derived from some base structure. Simple brace initialization is not possible this way, but this will change with C++17 standard, where following will be possible:
+
   ```{.cpp}
-option_schema_params<string_ini_t> opt { {"opt", item_requirement::mandatory,
+  option_schema_params<string_ini_t> opt { {"opt", item_requirement::mandatory,
     option_item::single, "default value", "opt comment"}, nullptr};
   ```
 
